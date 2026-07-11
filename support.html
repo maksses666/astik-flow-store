@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support — Astik Flow Automation</title>
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body data-page-title="support.pageTitle">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="index.html" class="brand-link">
+        <div class="brand-mark" aria-hidden="true">A</div>
+        <span class="logo">Astik<em data-i18n="common.product">Flow Automation</em></span>
+      </a>
+      <div class="header-actions">
+        <select id="langSelect" class="lang-select" data-i18n-aria="nav.langAria"></select>
+        <a href="index.html" class="back-link" data-i18n="nav.backPlans">← Plans</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap page">
+    <h1 data-i18n="support.title">Support</h1>
+    <p class="lead" data-i18n="support.lead"></p>
+
+    <section class="contact-card">
+      <h2 data-i18n="support.beforeTitle">Before you write</h2>
+      <ul>
+        <li data-i18n-html="support.before1"></li>
+        <li data-i18n="support.before2"></li>
+        <li data-i18n="support.before3"></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 data-i18n="support.contactTitle">Contact</h2>
+      <p><span data-i18n="support.emailLabel">Email:</span> <a id="supportEmailLink" href="mailto:support@astik.app">support@astik.app</a></p>
+      <p data-i18n="support.gumroadNote"></p>
+    </section>
+
+    <section>
+      <h2 data-i18n="support.actTitle">Activation issues</h2>
+      <ol>
+        <li data-i18n-html="support.act1"></li>
+        <li data-i18n="support.act2"></li>
+        <li data-i18n="support.act3"></li>
+      </ol>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="i18n-messages.js"></script>
+  <script src="store-i18n-messages.js"></script>
+  <script src="store-i18n.js"></script>
+  <script>
+    (function () {
+      function applySupportEmail() {
+        const email = (typeof APP_CONFIG !== 'undefined' && APP_CONFIG.links?.supportEmail) || '';
+        if (!email || !email.startsWith('mailto:')) return;
+        const addr = email.replace('mailto:', '');
+        const link = document.getElementById('supportEmailLink');
+        if (link) {
+          link.href = email;
+          link.textContent = addr;
+        }
+      }
+      document.addEventListener('DOMContentLoaded', applySupportEmail);
+      if (document.readyState !== 'loading') applySupportEmail();
+    })();
+  </script>
+</body>
+</html>

@@ -8,7 +8,9 @@ const I18N_MESSAGES = {
       hint: 'Быстрый старт: откройте labs.google → Flow, создайте новый проект, вставьте промты (каждый с новой строки) и нажмите «Запустить». Не закрывайте вкладку Flow. Одна строка = одна генерация.',
       profile: 'Профиль',
       prompts: 'Промты',
-      promptsPlaceholder: 'красивый закат\nгород будущего\nпортрет кота',
+      promptsPlaceholder: 'Пример:\nПервый длинный запрос. Может занимать несколько строк.\n\nВторой запрос после пустой строки.\n\nТретий запрос.',
+      uploadTxt: 'Загрузить .txt',
+      uploadSheet: 'Загрузить .xlsx / .csv',
       ready: 'Готов к работе',
       logIdle: 'Откройте Flow, создайте новый проект и нажмите «Запустить».',
       start: 'Запустить',
@@ -21,7 +23,7 @@ const I18N_MESSAGES = {
       launchingVideo: 'видео · {duration} · {quality}',
       launchingImage: '{quality}',
       yourPlan: 'Ваш тариф',
-      promptsFormat: 'Один промт на строку. Пустые строки игнорируются.',
+      promptsFormat: 'Разделяйте каждый промт пустой строкой. Или — одна строка = один промт.',
       promptsTip: 'Вставьте или введите промты — каждая новая строка = отдельная генерация в очереди',
       promptCounter: '{entered} / {runMax} за запуск · сегодня {dayUsed} / {dayMax}'
     },
@@ -162,13 +164,26 @@ const I18N_MESSAGES = {
       support: 'Поддержка'
     },
     onboarding: {
-      title: 'Добро пожаловать',
-      subtitle: 'Пакетная генерация в Google Flow с автосохранением на диск.',
-      step1: 'Откройте labs.google → Flow и создайте новый проект',
-      step2: 'Настройте профиль во вкладке «Настройки»',
-      step3: 'Вставьте промты и нажмите «Запустить»',
-      start: 'Начать',
-      pro: 'Оплатить подписку →'
+      title: 'Советы перед использованием',
+      reqTitle: 'Убедитесь, что у вас есть:',
+      req1: 'Аккаунт Google с доступом к Google Flow (labs.google)',
+      req2: 'Открытый проект Flow — создайте новый перед запуском',
+      req3: 'Подписка Google AI Pro/Ultra для больших лимитов генерации',
+      recommended: 'Рекомендуется',
+      tipsTitle: 'Полезно знать:',
+      tip1: 'Не закрывайте вкладку Flow во время очереди промтов',
+      tip2: 'При ошибке «подозрительная активность» — подождите и повторите тот же промт',
+      tip3: 'Нужен стабильный интернет; промты не должны нарушать правила Google',
+      gotIt: 'Понятно',
+      never: 'Я понимаю, больше не показывать'
+    },
+    flowGuard: {
+      title: 'Не на странице Flow',
+      body: 'Astik работает только на вкладке Google Flow (labs.google). Откройте Flow и создайте проект.',
+      open: 'Перейти в Google Flow',
+      projectTitle: 'Создайте проект',
+      projectBody: 'Вы на странице Flow. Нажмите «+ Создать проект» на вкладке Flow. Когда проект откроется — нажмите «Проверить».',
+      refresh: 'Проверить снова'
     },
     toast: {
       linkUnavailable: 'Ссылка сейчас недоступна.',
@@ -202,7 +217,12 @@ const I18N_MESSAGES = {
       genericError: 'Ошибка',
       stopInProgress: 'Остановка…',
       planFree: 'План: Free',
-      runNeedsPrompt: '❌ Введите хотя бы один промт'
+      runNeedsPrompt: '❌ Введите хотя бы один промт',
+      promptImportOk: '✓ Загружено промтов: {count}',
+      promptImportEmpty: 'В файле нет промтов',
+      promptImportFailed: 'Не удалось прочитать файл',
+      promptImportUnsupported: 'Формат файла не поддерживается',
+      promptImportXlsxUnsupported: 'Браузер не поддерживает чтение .xlsx'
     },
     confirm: {
       deleteProfile: 'Удалить профиль «{name}»?',
@@ -303,7 +323,9 @@ const I18N_MESSAGES = {
       hint: 'Quick start: open labs.google → Flow, create a new project, paste prompts (one per line), and click "Start". Keep the Flow tab open. Each line = one generation.',
       profile: 'Profile',
       prompts: 'Prompts',
-      promptsPlaceholder: 'beautiful sunset\ncity of the future\ncat portrait',
+      promptsPlaceholder: 'Example:\nFirst long prompt. Can span multiple lines.\n\nSecond prompt after a blank line.\n\nThird prompt.',
+      uploadTxt: 'Upload .txt',
+      uploadSheet: 'Upload .xlsx / .csv',
       ready: 'Ready',
       logIdle: 'Open Flow, create a new project, and click "Start".',
       start: 'Start',
@@ -316,7 +338,7 @@ const I18N_MESSAGES = {
       launchingVideo: 'video · {duration} · {quality}',
       launchingImage: '{quality}',
       yourPlan: 'Your plan',
-      promptsFormat: 'One prompt per line. Empty lines are ignored.',
+      promptsFormat: 'Separate each prompt with a blank line. Or — one line = one prompt.',
       promptsTip: 'Paste or type prompts — each new line is a separate job in the queue',
       promptCounter: '{entered} / {runMax} per run · today {dayUsed} / {dayMax}'
     },
@@ -457,13 +479,26 @@ const I18N_MESSAGES = {
       support: 'Support'
     },
     onboarding: {
-      title: 'Welcome',
-      subtitle: 'Batch generation in Google Flow with automatic save to disk.',
-      step1: 'Open labs.google → Flow and create a new project',
-      step2: 'Configure profile in "Settings"',
-      step3: 'Paste prompts and click "Start"',
-      start: 'Get started',
-      pro: 'Buy subscription →'
+      title: 'Tips before use',
+      reqTitle: 'Make sure you have:',
+      req1: 'A Google account with access to Google Flow (labs.google)',
+      req2: 'An open Flow project — create a new one before starting',
+      req3: 'Google AI Pro/Ultra subscription for higher generation limits',
+      recommended: 'Recommended',
+      tipsTitle: 'Good to know:',
+      tip1: 'Keep the Flow tab open while the prompt queue runs',
+      tip2: 'On “suspicious activity” errors — wait and retry the same prompt',
+      tip3: 'Stable internet required; prompts must follow Google’s policies',
+      gotIt: 'Got it',
+      never: "Don't show again"
+    },
+    flowGuard: {
+      title: 'Not on Flow page',
+      body: 'Astik only works on the Google Flow tab (labs.google). Open Flow and create a project.',
+      open: 'Open Google Flow',
+      projectTitle: 'Create a project',
+      projectBody: 'You are on the Flow home page. Click "+ Create project" on the Flow tab. When the project opens — click "Check again".',
+      refresh: 'Check again'
     },
     toast: {
       linkUnavailable: 'This link is not available right now.',
@@ -497,7 +532,12 @@ const I18N_MESSAGES = {
       genericError: 'Error',
       stopInProgress: 'Stopping…',
       planFree: 'Plan: Free',
-      runNeedsPrompt: '❌ Enter at least one prompt'
+      runNeedsPrompt: '❌ Enter at least one prompt',
+      promptImportOk: '✓ Loaded {count} prompts',
+      promptImportEmpty: 'No prompts found in file',
+      promptImportFailed: 'Could not read file',
+      promptImportUnsupported: 'Unsupported file format',
+      promptImportXlsxUnsupported: 'Browser cannot read .xlsx files'
     },
     confirm: {
       deleteProfile: 'Delete profile "{name}"?',
@@ -598,7 +638,9 @@ const I18N_MESSAGES = {
       hint: 'Schnellstart: Öffne labs.google → Flow, erstelle ein neues Projekt, füge Prompts ein (eine Zeile pro Prompt) und klicke auf "Start". Flow-Tab nicht schließen.',
       profile: 'Profil',
       prompts: 'Prompts',
-      promptsPlaceholder: 'schöner sonnenuntergang\nstadt der zukunft\nkatzenporträt',
+      promptsPlaceholder: 'Beispiel:\nErster langer Prompt. Kann mehrere Zeilen umfassen.\n\nZweiter Prompt nach einer Leerzeile.\n\nDritter Prompt.',
+      uploadTxt: '.txt hochladen',
+      uploadSheet: '.xlsx / .csv hochladen',
       ready: 'Bereit',
       logIdle: 'Öffne Flow, erstelle ein neues Projekt und klicke auf "Start".',
       start: 'Starten',
@@ -611,7 +653,7 @@ const I18N_MESSAGES = {
       launchingVideo: 'Video · {duration} · {quality}',
       launchingImage: '{quality}',
       yourPlan: 'Dein Tarif',
-      promptsFormat: 'Ein Prompt pro Zeile. Leere Zeilen werden ignoriert.',
+      promptsFormat: 'Trennen Sie jeden Prompt mit einer Leerzeile. Oder — eine Zeile = ein Prompt.',
       promptsTip: 'Prompts einfügen oder tippen — jede neue Zeile ist ein separater Job',
       promptCounter: '{entered} / {runMax} pro Lauf · heute {dayUsed} / {dayMax}'
     },
@@ -752,13 +794,26 @@ const I18N_MESSAGES = {
       support: 'Support'
     },
     onboarding: {
-      title: 'Willkommen',
-      subtitle: 'Batch-Generierung in Google Flow mit automatischem Speichern auf die Festplatte.',
-      step1: 'Öffne labs.google → Flow und erstelle ein neues Projekt',
-      step2: 'Profil im Tab "Einstellungen" konfigurieren',
-      step3: 'Prompts einfügen und auf "Starten" klicken',
-      start: 'Loslegen',
-      pro: 'Abo kaufen →'
+      title: 'Tipps vor der Nutzung',
+      reqTitle: 'Stelle sicher, dass du hast:',
+      req1: 'Google-Konto mit Zugang zu Google Flow (labs.google)',
+      req2: 'Ein offenes Flow-Projekt — erstelle ein neues vor dem Start',
+      req3: 'Google AI Pro/Ultra-Abo für höhere Generierungslimits',
+      recommended: 'Empfohlen',
+      tipsTitle: 'Gut zu wissen:',
+      tip1: 'Flow-Tab während der Prompt-Warteschlange nicht schließen',
+      tip2: 'Bei „verdächtige Aktivität“ — warten und denselben Prompt wiederholen',
+      tip3: 'Stabiles Internet nötig; Prompts müssen Google-Richtlinien einhalten',
+      gotIt: 'Verstanden',
+      never: 'Nicht mehr anzeigen'
+    },
+    flowGuard: {
+      title: 'Nicht auf der Flow-Seite',
+      body: 'Astik funktioniert nur auf der Google-Flow-Registerkarte (labs.google). Öffne Flow und erstelle ein Projekt.',
+      open: 'Google Flow öffnen',
+      projectTitle: 'Projekt erstellen',
+      projectBody: 'Du bist auf der Flow-Startseite. Klicke auf der Flow-Registerkarte auf „+ Projekt erstellen“. Wenn das Projekt offen ist — „Erneut prüfen“.',
+      refresh: 'Erneut prüfen'
     },
     toast: {
       linkUnavailable: 'Dieser Link ist derzeit nicht verfügbar.',
@@ -791,7 +846,12 @@ const I18N_MESSAGES = {
       genericError: 'Fehler',
       stopInProgress: 'Wird gestoppt…',
       planFree: 'Tarif: Free',
-      runNeedsPrompt: '❌ Mindestens einen Prompt eingeben'
+      runNeedsPrompt: '❌ Mindestens einen Prompt eingeben',
+      promptImportOk: '✓ {count} Prompts geladen',
+      promptImportEmpty: 'Keine Prompts in der Datei',
+      promptImportFailed: 'Datei konnte nicht gelesen werden',
+      promptImportUnsupported: 'Dateiformat nicht unterstützt',
+      promptImportXlsxUnsupported: 'Browser kann .xlsx nicht lesen'
     },
     confirm: {
       deleteProfile: 'Profil "{name}" löschen?',
@@ -892,7 +952,9 @@ const I18N_MESSAGES = {
       hint: 'Inicio rápido: abre labs.google → Flow, crea un proyecto nuevo, pega los prompts (uno por línea) y pulsa "Iniciar". No cierres la pestaña Flow.',
       profile: 'Perfil',
       prompts: 'Prompts',
-      promptsPlaceholder: 'hermoso atardecer\nciudad del futuro\nretrato de gato',
+      promptsPlaceholder: 'Ejemplo:\nPrimer prompt largo. Puede ocupar varias líneas.\n\nSegundo prompt tras una línea vacía.\n\nTercer prompt.',
+      uploadTxt: 'Subir .txt',
+      uploadSheet: 'Subir .xlsx / .csv',
       ready: 'Listo',
       logIdle: 'Abre Flow, crea un proyecto nuevo y pulsa "Iniciar".',
       start: 'Iniciar',
@@ -905,7 +967,7 @@ const I18N_MESSAGES = {
       launchingVideo: 'video · {duration} · {quality}',
       launchingImage: '{quality}',
       yourPlan: 'Tu plan',
-      promptsFormat: 'Un prompt por línea. Las líneas vacías se ignoran.',
+      promptsFormat: 'Separa cada prompt con una línea vacía. O — una línea = un prompt.',
       promptsTip: 'Pega o escribe prompts — cada línea nueva es un trabajo en la cola',
       promptCounter: '{entered} / {runMax} por ejecución · hoy {dayUsed} / {dayMax}'
     },
@@ -1046,13 +1108,26 @@ const I18N_MESSAGES = {
       support: 'Soporte'
     },
     onboarding: {
-      title: 'Bienvenido',
-      subtitle: 'Generación por lotes en Google Flow con guardado automático en disco.',
-      step1: 'Abre labs.google → Flow y crea un proyecto nuevo',
-      step2: 'Configura el perfil en "Ajustes"',
-      step3: 'Pega prompts y pulsa "Iniciar"',
-      start: 'Comenzar',
-      pro: 'Comprar suscripción →'
+      title: 'Consejos antes de usar',
+      reqTitle: 'Asegúrate de tener:',
+      req1: 'Cuenta de Google con acceso a Google Flow (labs.google)',
+      req2: 'Un proyecto Flow abierto — crea uno nuevo antes de empezar',
+      req3: 'Suscripción Google AI Pro/Ultra para más límites de generación',
+      recommended: 'Recomendado',
+      tipsTitle: 'Útil saber:',
+      tip1: 'No cierres la pestaña Flow mientras corre la cola',
+      tip2: 'Si aparece «actividad sospechosa» — espera y repite el mismo prompt',
+      tip3: 'Internet estable; los prompts deben cumplir las políticas de Google',
+      gotIt: 'Entendido',
+      never: 'No volver a mostrar'
+    },
+    flowGuard: {
+      title: 'No estás en la página Flow',
+      body: 'Astik solo funciona en la pestaña Google Flow (labs.google). Abre Flow y crea un proyecto.',
+      open: 'Abrir Google Flow',
+      projectTitle: 'Crea un proyecto',
+      projectBody: 'Estás en la página principal de Flow. Pulsa «+ Crear proyecto» en la pestaña Flow. Cuando se abra el proyecto — «Comprobar de nuevo».',
+      refresh: 'Comprobar de nuevo'
     },
     toast: {
       linkUnavailable: 'Este enlace no está disponible ahora.',
@@ -1085,7 +1160,12 @@ const I18N_MESSAGES = {
       genericError: 'Error',
       stopInProgress: 'Deteniendo…',
       planFree: 'Plan: Free',
-      runNeedsPrompt: '❌ Ingresa al menos un prompt'
+      runNeedsPrompt: '❌ Ingresa al menos un prompt',
+      promptImportOk: '✓ Cargados {count} prompts',
+      promptImportEmpty: 'No hay prompts en el archivo',
+      promptImportFailed: 'No se pudo leer el archivo',
+      promptImportUnsupported: 'Formato de archivo no compatible',
+      promptImportXlsxUnsupported: 'El navegador no puede leer .xlsx'
     },
     confirm: {
       deleteProfile: '¿Eliminar perfil "{name}"?',
@@ -1186,7 +1266,9 @@ const I18N_MESSAGES = {
       hint: 'Швидкий старт: відкрийте labs.google → Flow, створіть новий проєкт, вставте промпти (по одному в рядок) і натисніть «Запустити». Не закривайте вкладку Flow.',
       profile: 'Профіль',
       prompts: 'Промпти',
-      promptsPlaceholder: 'гарний захід сонця\nмісто майбутнього\nпортрет кота',
+      promptsPlaceholder: 'Приклад:\nПерший довгий запит. Може займати кілька рядків.\n\nДругий запит після порожнього рядка.\n\nТретій запит.',
+      uploadTxt: 'Завантажити .txt',
+      uploadSheet: 'Завантажити .xlsx / .csv',
       ready: 'Готово',
       logIdle: 'Відкрийте Flow, створіть новий проєкт і натисніть «Запустити».',
       start: 'Запустити',
@@ -1199,7 +1281,7 @@ const I18N_MESSAGES = {
       launchingVideo: 'відео · {duration} · {quality}',
       launchingImage: '{quality}',
       yourPlan: 'Ваш тариф',
-      promptsFormat: 'Один промпт на рядок. Порожні рядки ігноруються.',
+      promptsFormat: 'Розділяйте кожен промпт порожнім рядком. Або — один рядок = один промпт.',
       promptsTip: 'Вставте або введіть промпти — кожен новий рядок = окрема генерація в черзі',
       promptCounter: '{entered} / {runMax} за запуск · сьогодні {dayUsed} / {dayMax}'
     },
@@ -1340,13 +1422,26 @@ const I18N_MESSAGES = {
       support: 'Підтримка'
     },
     onboarding: {
-      title: 'Ласкаво просимо',
-      subtitle: 'Пакетна генерація в Google Flow з автозбереженням на диск.',
-      step1: 'Відкрийте labs.google → Flow і створіть новий проєкт',
-      step2: 'Налаштуйте профіль у вкладці «Налаштування»',
-      step3: 'Вставте промпти і натисніть «Запустити»',
-      start: 'Почати',
-      pro: 'Оплатити підписку →'
+      title: 'Поради перед використанням',
+      reqTitle: 'Переконайтеся, що у вас є:',
+      req1: 'Обліковий запис Google з доступом до Google Flow (labs.google)',
+      req2: 'Відкритий проєкт Flow — створіть новий перед запуском',
+      req3: 'Підписка Google AI Pro/Ultra для більших лімітів генерації',
+      recommended: 'Рекомендовано',
+      tipsTitle: 'Корисно знати:',
+      tip1: 'Не закривайте вкладку Flow під час черги промптів',
+      tip2: 'При помилці «підозріла активність» — зачекайте і повторіть той самий промпт',
+      tip3: 'Потрібен стабільний інтернет; промпти не повинні порушувати правила Google',
+      gotIt: 'Зрозуміло',
+      never: 'Більше не показувати'
+    },
+    flowGuard: {
+      title: 'Не на сторінці Flow',
+      body: 'Astik працює лише на вкладці Google Flow (labs.google). Відкрийте Flow і створіть проєкт.',
+      open: 'Перейти в Google Flow',
+      projectTitle: 'Створіть проєкт',
+      projectBody: 'Ви на головній сторінці Flow. Натисніть «+ Створити проєкт» на вкладці Flow. Коли проєкт відкриється — «Перевірити знову».',
+      refresh: 'Перевірити знову'
     },
     toast: {
       linkUnavailable: 'Посилання зараз недоступне.',
@@ -1379,7 +1474,12 @@ const I18N_MESSAGES = {
       genericError: 'Помилка',
       stopInProgress: 'Зупинка…',
       planFree: 'План: Free',
-      runNeedsPrompt: '❌ Введіть хоча б один промпт'
+      runNeedsPrompt: '❌ Введіть хоча б один промпт',
+      promptImportOk: '✓ Завантажено промптів: {count}',
+      promptImportEmpty: 'У файлі немає промптів',
+      promptImportFailed: 'Не вдалося прочитати файл',
+      promptImportUnsupported: 'Формат файлу не підтримується',
+      promptImportXlsxUnsupported: 'Браузер не підтримує читання .xlsx'
     },
     confirm: {
       deleteProfile: 'Видалити профіль «{name}»?',
